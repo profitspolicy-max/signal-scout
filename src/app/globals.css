@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+body {
+  @apply bg-zinc-950 text-zinc-100 antialiased;
+}
+
+.card {
+  @apply rounded-lg border border-zinc-800 bg-zinc-900 p-4;
+}
+
+.btn {
+  @apply inline-flex items-center gap-1 rounded-md bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-50 cursor-pointer;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center rounded-md border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-sm text-zinc-200 hover:bg-zinc-700 cursor-pointer;
+}
+
+.btn-danger {
+  @apply inline-flex items-center rounded-md border border-red-900 bg-red-950 px-2 py-1 text-xs text-red-300 hover:bg-red-900 cursor-pointer;
+}
+
+.input {
+  @apply w-full rounded-md border border-zinc-700 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-emerald-600 focus:outline-none;
+}
+
+.label {
+  @apply block text-xs font-medium text-zinc-400 mb-1;
+}
+
+.th {
+  @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-zinc-400;
+}
+
+.td {
+  @apply px-3 py-2 text-sm align-top;
+}
+
+.badge {
+  @apply inline-block rounded px-1.5 py-0.5 text-xs font-medium;
+}
+
+/* ---- lead-facing demo pages (Sixspace design language) ---- */
+
+.demo-serif {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.demo-track {
+  letter-spacing: 0.32em;
+}
+
+.demo-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(36 42% 58% / 0.8), transparent);
+}
+
+.demo-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.demo-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 42%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+.demo-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.demo-sheen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(75deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+  transition: left 0.7s ease;
+}
+
+.demo-sheen:hover::before {
+  left: 150%;
+}
+
+@keyframes demo-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.demo-marquee {
+  animation: demo-marquee 40s linear infinite;
+}
